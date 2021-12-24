@@ -1,8 +1,12 @@
-## Project Status: Alpha
-
-## Goals
-
 ## Current Features
+
+* Control brightness of Tidbyt using a Lightbulb control
+* Schedule and render Starlark-based applets using pixlet
+
+## Possible Features
+
+* Dynamic `config` values using JS modules
+* Previews using Cameras?
 
 ## Prerequisites 
 
@@ -11,6 +15,49 @@
 * [Pixlet](https://www.github.com/tidbyt/pixlet) installed in your `$PATH`
 
 ## Setup
+
+#### Via [Homebridge Config UI X](https://www.npmjs.com/package/homebridge-config-ui-x):
+
 ![](https://penr.ee/FWbZIY/Screen-Shot-2021-12-23-23-00-29.png)
+
+#### Via JSON:
+
+```json
+{
+    ...
+    "platforms": [
+        {
+            "authToken": "...",
+            "discoverFrequency": 60000,
+            "managedDevices": [
+                {
+                    "id": "mainly-awesome-viking-rabbit-2e1"
+                }
+            ],
+            "customApps": [
+                {
+                    "id": "TwitterFollowers",
+                    "enabled": true,
+                    "updateOnStartup": true,
+                    "script": "/home/pi/tidbyt/twitter.star",
+                    "schedule": "*/30 * * * *",
+                    "config": [
+                        {
+                            "key": "screen_name",
+                            "value": "npenree"
+                        }
+                    ]
+                }
+            ],
+            "platform": "Tidbyt"
+        }
+    ]
+}
+```
+
 ## Demo
+
+![](https://penr.ee/Ol8vhL/IMG_3879.PNG)
+![](https://penr.ee/jlmbiV/IMG_3880.PNG)
+![](https://penr.ee/cJ1sWJ/IMG_3881.PNG)
 
