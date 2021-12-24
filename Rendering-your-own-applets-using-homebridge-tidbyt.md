@@ -55,9 +55,24 @@
 }
 ```
 
-## Demo
+## Demos
+
+### Brightness Control
 
 ![](https://penr.ee/pfK1AK/IMG_3879.PNG)
 ![](https://penr.ee/td1O6Q/IMG_3880.PNG)
 ![](https://penr.ee/Dbu9FD/IMG_3881.PNG)
+
+
+### Custom Apps
+
+The Custom Apps feature allows you to render a pixlet and push it to your device on a schedule using cron-like expressions. Use this feature to install all the cool stuff the [Tidbyt Community](https://discuss.tidbyt.com) comes up with!
+
+#### Twitter Followers
+
+Using [tidbyt-twitter](https://github.com/drudge/tidbyt-twitter) and the configuration above, I have a nice custom applet that updates every 30 minutes with my current Twitter follower count:
+
+![](https://penr.ee/7LiXoE/IMG_3878.jpg)
+
+
 
