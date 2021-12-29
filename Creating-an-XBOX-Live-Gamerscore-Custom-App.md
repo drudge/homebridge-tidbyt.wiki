@@ -39,8 +39,6 @@ After several iterations, I've settled on the following minimal design:
 
 ![]()
 
-TODO: mention avatar
-
 Here is my finished `render.star` Starlark script:
 
 ```python
@@ -122,6 +120,7 @@ def main(config):
         ),
     )
 ```
+
 Download it and move it into your project folder, with the name `render.star` (ie.`/home/pi/tidbyt/xbox-live/render.star`).
 
 ### Config Parameters
@@ -138,9 +137,26 @@ One of the great things about **Config Scripts** is that they are written in Jav
 
 We'll leverage two npm modules to deal with communicating with the XBOX Live API: [`@xboxreplay/xboxlive-auth`](https://github.com/xboxreplay/xboxlive-auth) and [`@xboxreplay/xboxlive-api`](https://github.com/xboxreplay/xboxlive-api).
 
-Here is a quick implementation that uses these two modules to return the configuration parameters we need in the render script:
+Let's create an npm project and install these two packages as dependencies:
+
+```sh
+> cd /home/pi/tidbyt/xbox-live && npm init -y
+> npm install @xboxreplay/xboxlive-auth @xboxreplay/xboxlive-api
+```
+
+This will create a package.json file and install these two packages in the `node_modules` folder under your project directory.
+
+A `Config Script` is a very simple Node module. It exports a single function that returns a `Promise` that resolves to an array of key/value pair objects.
+
+Here is a quick implementation that uses our new dependencies to fetch and map your XBOX profile data to the configuration parameters we created in the render script:
 
 ```js
+/*!
+ * Tidbyt Xbox Live App
+ * MIT License
+ * by Nicholas Penree, Dec 29 2021
+ */
+
 const { authenticateWithUserRefreshToken } = require('@xboxreplay/xboxlive-auth')
 const XboxLiveAPI = require('@xboxreplay/xboxlive-api')
 
@@ -151,6 +167,13 @@ async function fetch(config = []) {
     let { value: clientId } = (config || []).find(c => c.key === 'client_id') || {}
 
     if (!clientId) {
+        // Defaults to the live (live.com) client ID used by the official Xbox desktop / mobile
+        // applications during the authentication (OAuth) process.
+        // Each live application has its own ID but this one allows service::user.auth.xboxlive.com::MBI_SSL scope 
+        // usage which skip the authorization prompt and return user's token.
+        //    
+        //    source: https://github.com/XboxReplay/xboxlive-auth/issues/16#issuecomment-815601103
+        // 
         clientId = process.env.XBOX_LIVE_CLIENT_ID || '0000000048093EE3'
     }
 
@@ -260,5 +283,9 @@ Make sure to replace `<your refresh token>` with the actual decoded refresh toke
 Now that we've sucessfully configured the new applet, we can enable it by restarting Homebridge.
 
 After you restart, you should see [homebridge-tidbyt] executing your new `XboxGamerScore` applet and pushing your sweet new Gamerscore to your Tidbyt.
+
+Here is a shot of mine:
+
+![](https://penr.ee/kQrGTQ/gamerscore_tidbyt.jpg)
 
 Happy Hacking :)
