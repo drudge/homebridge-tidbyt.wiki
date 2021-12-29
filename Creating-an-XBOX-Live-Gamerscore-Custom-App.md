@@ -58,7 +58,7 @@ MOCK=False
 def get_config(config):
     if MOCK:
         return dict(
-            gamer_tag = "conceiteddrudge",
+            gamer_tag = "z3r0c00l",
             gamer_score = "10808",
         )
     return config
