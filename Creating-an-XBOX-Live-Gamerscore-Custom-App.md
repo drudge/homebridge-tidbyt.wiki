@@ -33,11 +33,13 @@ Create a new directory to house the custom app under your projects root:
 
 ## Render Script
 
-I like to start with the render script so I focus only what is important: What is important and how do I want to see it?
-
 After several iterations, I've settled on the following minimal design:
 
-![]()
+![](https://penr.ee/dsEaAX/xbox-live.gif)
+
+I thought it might be nice to have the XBOX avatar displayed as well, here is a version with that:
+
+![](https://penr.ee/jYYmzv/xbox-live_avatar.gif)
 
 Here is my finished `render.star` Starlark script:
 
