@@ -2,10 +2,11 @@
 
 * Control brightness of Tidbyt using a Lightbulb control
 * Schedule and render Starlark-based applets using pixlet
+* Dynamic `config` values using JS modules
 
 ## Possible Features
 
-* Dynamic `config` values using JS modules
+* Custom app triggered by virtual switch devices in Homekit?
 * Previews using Cameras?
 
 ## Prerequisites 
