@@ -18,8 +18,3 @@
 | SolarTidbyt      | jasondborneman | <img src="https://github.com/jasondborneman/solartidbyt/raw/main/solarinfo.webp" height="160" width="320" /> |  Works with the SolarEdge inverters via the SolarEdge API | [Github](https://github.com/jasondborneman/solartidbyt)     |
 
 
-
-https://github.com/jasondborneman/solartidbyt
-https://github.com/muffe/tidbyt-twitch-subs
-
-https://github.com/mtimkovich/tidbyt-fuzzy-clock
