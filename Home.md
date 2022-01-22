@@ -18,7 +18,13 @@ I’m running Homebridge on a Raspberry Pi 4 using the official image based on R
 
 ### How do you install Pixlet on the Raspberry Pi?
 
-I installed Pixlet using the method outlined here, which consisted of the following steps:
+First, determine if you are on a 32-bit or 64-bit operating system. From the command line, run `uname -m`. If you get a response like `arm64`, you're on 64-bit. If you see something like `armv6l` or `armv7l`, you're running on 32-bit.
+
+If you are on a 64-bit Linux distribution for your Pi, you can use the official arm64 binary provided by Tidby:
+
+https://github.com/tidbyt/pixlet/releases
+
+If you are on running 32-bit, you'll need to install Go and build Pixlet from source following these steps:
 
 1.  To download the latest stable Go for 32-bit arm, run:
 ```sh
