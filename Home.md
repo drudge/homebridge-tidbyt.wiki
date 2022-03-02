@@ -30,7 +30,7 @@ If you are on running 32-bit, you'll need to install Go and build Pixlet from so
 ```sh
 > curl -L https://golang.org/dl/$(curl -s https://api.github.com/repos/golang/go/git/matching-refs/tags/go | grep '/ref' | sed -e '/beta/ d' -e '/rc/ d' -e 's/.*\(go[0-9.]*\).*/\1/' | tail -1).linux-armv6l.tar.gz | sudo tar -xzC /usr/local
 ```
-2. With Go installed, we can now install the Pixlet dependencies:
+2. With Go & Node.js installed, we can now install the Pixlet dependencies:
 ```sh
 > sudo apt update && sudo apt install git libwebp-dev -y
 ```
@@ -40,7 +40,10 @@ If you are on running 32-bit, you'll need to install Go and build Pixlet from so
 ```
 4. And finally, build from source:
 ```sh
-> cd pixlet && PATH=$PATH:/usr/local/go/bin GOPATH=$HOME/golang make build
+> cd pixlet && \ 
+  npm install && \
+  npm run build && \
+  PATH=$PATH:/usr/local/go/bin GOPATH=$HOME/golang make build
 ```
 5. Move the built pixlet binary to /usr/local/bin (which is in the $PATH):
 ```sh
